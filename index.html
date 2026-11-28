@@ -11,11 +11,11 @@
       content="Explore Irfan’s food map, restaurant finds and food games."
     />
     <title>Irfan’s View | Food neighbourhood</title>
-    <script type="module" crossorigin src="./assets/index-CNiemg7P.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dn5paPM9.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DxrFh634.css">
   </head>
   <body>
-    <a class="skip-link" href="#playground">Skip to food neighbourhood</a>
+    <a class="skip-link" href="#explore">Skip to food map</a>
     <div
       class="proposal-ribbon"
       role="note"
@@ -37,6 +37,10 @@
         ><span>irfan’s view<small>GOOD FOOD. GOOD COMPANY.</small></span></a
       >
       <nav aria-label="Main navigation" class="main-nav">
+        <label class="sr-only" for="experience-select"
+          >Explore the Foodverse</label
+        >
+        <select id="experience-select"></select>
         <a href="#explore">Food map</a>
         <a href="#status">Still open?</a>
         <a href="#magazine">Videos</a>
@@ -55,9 +59,7 @@
           <h1 id="welcome">Welcome to<br /><em>Irfan’s View.</em></h1>
           <p>Find that dish you saw. Pick a place for tonight.</p>
           <div class="sv-actions">
-            <a class="button primary" href="#playground"
-              >Explore the neighbourhood ↓</a
-            >
+            <a class="button primary" href="#explore">Explore the food map ↓</a>
           </div>
           <div class="sv-handwritten">
             From one good video to a lovely little day.
@@ -626,19 +628,7 @@
           </div>
         </section>
       </details>
-      <section id="playground" class="shell">
-        <h2>Food neighbourhood</h2>
-      </section>
-      <div class="experience-navigation shell">
-        <label for="experience-select">Explore the Foodverse</label>
-        <select id="experience-select"></select>
-        <div
-          id="experience-tabs"
-          role="tablist"
-          aria-label="Food experiences"
-        ></div>
-      </div>
-      <details class="shell" id="spot-pocket">
+      <details hidden class="shell" id="spot-pocket">
         <summary>My spots</summary>
         <div id="spot-lists"></div>
       </details>
@@ -650,7 +640,7 @@
       <section
         id="experience-panel"
         class="experience-panel shell"
-        role="tabpanel"
+        role="region"
         aria-labelledby="experience-title"
         hidden
       >
@@ -662,8 +652,8 @@
       <section
         id="business-status-panel"
         class="map-panel status-panel shell"
-        role="tabpanel"
-        aria-labelledby="tab-status"
+        role="region"
+        aria-labelledby="status-title"
         hidden
       >
         <div class="map-option-heading">
@@ -742,9 +732,9 @@
       </section>
       <section
         id="explore"
-        role="tabpanel"
+        role="region"
         class="explore shell"
-        aria-labelledby="tab-map"
+        aria-labelledby="explore-title"
       >
         <div class="section-heading">
           <div>
