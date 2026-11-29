@@ -11,8 +11,8 @@
       content="Explore Irfan’s food map, restaurant finds and food games."
     />
     <title>Irfan’s View | Food neighbourhood</title>
-    <script type="module" crossorigin src="./assets/index-Dn5paPM9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DxrFh634.css">
+    <script type="module" crossorigin src="./assets/index-BsyTGDd-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQ4_J6mX.css">
   </head>
   <body>
     <a class="skip-link" href="#explore">Skip to food map</a>
@@ -757,8 +757,6 @@
               type="search"
               placeholder="Try Anna Nagar, biryani, a favourite spot…"
               maxlength="120" /></label
-          ><button id="near-me" class="button outline" type="button">
-            <span aria-hidden="true">◎</span> Near me</button
           ><button id="reset-location" class="text-button" type="button" hidden>
             Clear location
           </button>
@@ -790,7 +788,8 @@
                 </h3>
                 <p>
                   Find a place from the food trail and follow its original
-                  video. The map loads only when you choose.
+                  video. Google Maps loads automatically and receives your IP
+                  address and browser data.
                 </p>
               </div>
               <div class="map-brand-strip">
@@ -817,26 +816,42 @@
                   Search this area</button
                 ><span>Scroll the page to browse · Ctrl + scroll to zoom</span>
               </div>
-              <div id="map" aria-label="Restaurant map">
-                <div class="map-placeholder">
-                  <div class="map-grid-art" aria-hidden="true">
-                    <span>01</span><span>02</span><span>03</span><span>04</span
-                    ><span>05</span>
-                  </div>
-                  <div class="map-consent">
-                    <span class="map-symbol" aria-hidden="true">◎</span>
-                    <h3>A whole city.<br />A few delicious stops.</h3>
-                    <p>
-                      Load Google Maps to explore the pins. Google receives your
-                      IP and browser data. Use the free single-place preview
-                      below without loading this map.
-                    </p>
-                    <button id="load-map" class="button primary">
-                      Load Google Maps <span aria-hidden="true">↗</span>
-                    </button>
-                    <p id="map-feedback" role="alert" tabindex="-1" hidden></p>
+              <div class="map-viewport">
+                <div id="map" aria-label="Restaurant map">
+                  <div class="map-placeholder">
+                    <div class="map-grid-art" aria-hidden="true">
+                      <span>01</span><span>02</span><span>03</span
+                      ><span>04</span><span>05</span>
+                    </div>
+                    <div class="map-consent">
+                      <span class="map-symbol" aria-hidden="true">◎</span>
+                      <h3>A whole city.<br />A few delicious stops.</h3>
+                      <p>
+                        Load Google Maps to explore the pins. Google receives
+                        your IP and browser data. Use the free single-place
+                        preview below without loading this map.
+                      </p>
+                      <button id="load-map" class="button primary">
+                        Load Google Maps <span aria-hidden="true">↗</span>
+                      </button>
+                      <p
+                        id="map-feedback"
+                        role="alert"
+                        tabindex="-1"
+                        hidden
+                      ></p>
+                    </div>
                   </div>
                 </div>
+                <button
+                  id="near-me"
+                  class="map-locate"
+                  type="button"
+                  title="Near me"
+                  aria-label="Near me"
+                >
+                  ◎
+                </button>
               </div>
               <p id="map-status" class="map-status" role="status">
                 Your location stays off until you choose Near me.
@@ -901,25 +916,29 @@
                 Irfan’s review <span aria-hidden="true">↗</span></a
               >
             </div>
-            <div id="embed-map" class="embed-map">
-              <p>
-                Preview a restaurant on Google's standard map. Loading sends
-                your IP, browser data and selected place to Google.
-              </p>
+            <div class="map-viewport">
+              <div id="embed-map" class="embed-map">
+                <p>
+                  Preview a restaurant on Google's standard map. Loading sends
+                  your IP, browser data and selected place to Google.
+                </p>
+              </div>
+              <button
+                id="center-embed"
+                class="map-locate"
+                title="Near me"
+                aria-label="Near me"
+                aria-describedby="embed-location-note"
+                disabled
+              >
+                ◎
+              </button>
             </div>
             <div class="embed-actions">
               <button id="load-embed" class="button primary" disabled>
                 Load free Google map</button
               ><button id="unload-embed" class="button outline" hidden>
                 Unload free map
-              </button>
-              <button
-                id="center-embed"
-                class="button outline"
-                disabled
-                aria-describedby="embed-location-note"
-              >
-                Center on my location
               </button>
               <button id="restore-embed" class="button outline" hidden>
                 Back to selected restaurant
@@ -931,16 +950,15 @@
                 your location.
               </p>
               <p id="embed-status" role="status">
-                The interactive paid map stays off when you load this option.
+                Opening the single-place map.
               </p>
               <p id="embed-error" role="alert" tabindex="-1" hidden></p>
             </div>
             <p class="map-option-note">
               Search and distance choices update the restaurant chooser. Near me
-              sorts the choices; it does not center this free map on your
-              coordinates. Use Center on my location inside this preview to
-              share your location with Google and center the free map. Google's
-              place match may differ from the approximate CSV pin.
+              on the interactive map sorts the choices. Use Near me inside this
+              preview to share your location with Google and center the free
+              map. Google's place match may differ from the approximate CSV pin.
             </p>
           </section>
           <section class="map-comparison" aria-labelledby="comparison-title">
@@ -963,8 +981,8 @@
               >
             </div>
             <p>
-              Try either option below. Each loads only when you choose it. The
-              single-place preview works without setup.
+              Both maps load automatically. The single-place preview works
+              without setup.
             </p>
           </section>
         </details>
@@ -1026,16 +1044,13 @@
         is loaded, centering it shares the viewport with Google.
       </p>
       <p>
-        Google receives your IP and browser data only when you load Maps.
-        Following a video link opens YouTube. Reload to unload Maps; manage
-        location permission in your browser settings. The free embed sends the
-        selected restaurant to Google and may show ads. Use Unload free map to
-        remove that frame. The paid map loads separately; reload the page to
-        remove its script. Near me sorts the free chooser locally and only
-        centers your coordinates in the paid map if loaded. The free preview has
-        a separate Center on my location button that shares your browser
-        coordinates with Google to center that iframe. Back to selected
-        restaurant or Unload free map removes that location view.
+        Both maps connect to Google automatically when this page loads. Google
+        receives your IP address and browser data. The free preview also sends
+        the selected restaurant and may show ads. Only pressing Near me requests
+        your device location, even if permission was granted before. Centering a
+        Google map shares that location with Google. Unload free map removes the
+        preview; manage location permission in your browser settings. Video
+        links open YouTube.
       </p>
       <p>
         Editorial labels summarize cited video descriptions. They are not
